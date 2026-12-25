@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Vale — an open-world lantern quest</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #101820; font-family: Georgia, 'Times New Roman', serif; overflow: hidden; }
+  #wrap { position: relative; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); margin: 0 auto; }
+  canvas#game { width: 100%; height: 100%; display: block; }
+  .card { position: absolute; background: rgba(24, 18, 12, .82); color: #ffe9c4;
+          border: 2px solid #c98f3d; border-radius: 12px; padding: 10px 14px;
+          box-shadow: 0 4px 18px rgba(0,0,0,.45); pointer-events: none; }
+  #quest { left: 14px; top: 14px; max-width: 430px; }
+  #quest h1 { font-size: 25px; letter-spacing: 1px; color: #ffd98a; }
+  #quest .sub { font-size: 13px; color: #e8cfa0; margin: 2px 0 8px; font-style: italic; }
+  #objective { font-size: 19px; line-height: 1.3; }
+  #objective b { color: #ffb84d; }
+  #progress { font-size: 15px; color: #bfe3a8; margin-top: 5px; }
+  #minimapBox { right: 14px; top: 14px; padding: 8px; text-align: center; }
+  #minimapBox .cap { font-size: 13px; letter-spacing: 2px; color: #ffd98a; margin-bottom: 4px; }
+  #controls { left: 14px; bottom: 14px; font-size: 15px; line-height: 1.45; }
+  #controls b { color: #ffd98a; background: rgba(255,217,138,.14); border-radius: 4px; padding: 0 5px; }
+  #status { right: 14px; bottom: 14px; font-size: 17px; text-align: right; line-height: 1.5; }
+  #toast { left: 50%; bottom: 86px; transform: translateX(-50%); font-size: 20px;
+           opacity: 0; transition: opacity .35s; white-space: nowrap; }
+  #title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+           justify-content: center; background: radial-gradient(ellipse at center, rgba(20,14,8,.25), rgba(10,8,6,.78));
+           color: #ffe9c4; text-align: center; }
+  #title h1 { font-size: 74px; letter-spacing: 4px; color: #ffd98a; text-shadow: 0 4px 24px #000; }
+  #title p { font-size: 22px; max-width: 760px; line-height: 1.45; margin: 14px 0 22px; text-shadow: 0 2px 8px #000; }
+  #title button { font: inherit; font-size: 24px; padding: 12px 42px; border-radius: 999px; cursor: pointer;
+                  background: #c98f3d; color: #241708; border: 2px solid #ffe9c4; font-weight: bold; }
+  #title button:hover { background: #e0a44a; }
+  #bigmap { position: absolute; inset: 4% 6%; display: none; }
+  #bigmap canvas { width: 100%; height: calc(100% - 34px); }
+  #bigmap .cap { font-size: 20px; color: #ffd98a; letter-spacing: 2px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div class="card" id="quest">
+    <h1>🏮 EMBERFALL VALE</h1>
+    <div class="sub">An open-world lantern quest — cross the whole vale on foot, cart and boat.</div>
+    <div id="objective">Talk to <b>Mira</b> in Emberwick Village.</div>
+    <div id="progress">Quest 1 of 4 · Ember shards 0/5</div>
+  </div>
+
+  <div class="card" id="minimapBox">
+    <div class="cap">MAP · ROUTE TO OBJECTIVE</div>
+    <canvas id="minimap" width="248" height="180"></canvas>
+  </div>
+
+  <div class="card" id="controls">
+    <b>WASD</b> walk · <b>Shift</b> sprint · <b>Mouse</b> click-to-walk<br>
+    <b>E</b> ride cart / sail boat · <b>F</b> talk &amp; interact · <b>M</b> full map
+  </div>
+
+  <div class="card" id="status">
+    <div id="clock">☀ Morning</div>
+    <div id="stamina">Stamina ▰▰▰▰▰▰▰▰</div>
+  </div>
+
+  <div class="card" id="toast"></div>
+
+  <div class="card" id="bigmap">
+    <div class="cap">EMBERFALL VALE — FULL MAP (M to close)</div>
+    <canvas id="bigmapCanvas" width="1100" height="620"></canvas>
+  </div>
+
+  <div id="title">
+    <h1>EMBERFALL VALE</h1>
+    <p>The festival lantern has gone dark. Carry Mira's ember across the river,
+       past the windmill and the castle, and light the lighthouse before nightfall —
+       on foot, by horse-cart, and by boat.</p>
+    <button id="startBtn">▶ Begin the journey</button>
+  </div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
